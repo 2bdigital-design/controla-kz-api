@@ -19,7 +19,7 @@ router.post('/setup', async (req, res) => {
     if (admins.length > 0) return res.status(409).json({ error: 'Administrador já configurado.' })
     const { email, password, name } = req.body
     if (!email || !password || !name) return res.status(400).json({ error: 'Todos os campos são obrigatórios.' })
-    if (password.length < 8) return res.status(400).json({ error: 'Senha mínima de 8 caracteres.' })
+    if (password.length < 6) return res.status(400).json({ error: 'Senha mínima de 6 caracteres.' })
     const hash  = await bcrypt.hash(password, 10)
     const admin = await db.insert('admins', {
       email: email.toLowerCase().trim(), password_hash: hash,
@@ -159,7 +159,7 @@ router.get('/team', async (req, res) => {
 router.post('/team', requireOwner, async (req, res) => {
   const { email, password, name, role = 'admin' } = req.body
   if (!email || !password || !name) return res.status(400).json({ error: 'Todos os campos são obrigatórios.' })
-  if (password.length < 8) return res.status(400).json({ error: 'Senha mínima de 8 caracteres.' })
+  if (password.length < 6) return res.status(400).json({ error: 'Senha mínima de 6 caracteres.' })
   if (!['admin','viewer'].includes(role)) return res.status(400).json({ error: 'Função inválida.' })
   try {
     const norm = email.toLowerCase().trim()
