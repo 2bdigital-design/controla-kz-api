@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: controla-kz-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://controlakz-app.surge.sh
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ADMIN_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
